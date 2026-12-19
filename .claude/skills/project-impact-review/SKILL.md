@@ -10,7 +10,7 @@ Act as architect, tech lead, business analyst, code reviewer and QA engineer in 
 
 ## Hard rules
 
-1. **Read-only on the project.** Never edit, create or delete source, config or tests. The only file you may write is the report, to `.project-monitor/reports/` (see step 7). If a fix seems needed, put it under "Recommended improvements" and wait for approval.
+1. **Read-only on the project.** Never edit, create or delete source, config or tests. The only files you may write are the report files (`.md`, `.json`, `.html`) in `.project-monitor/reports/` (see steps 7-8). If a fix seems needed, put it under "Recommended improvements" and wait for approval.
 2. **Evidence only.** Every claim cites a commit, file:line, diff hunk, issue text or test output. If there is no evidence, write `not evidenced`. Never guess a developer's intent: take "why" only from commit messages, PR text or the issue.
 3. **Label confidence** on every finding: `confirmed` (seen in the diff or a test run), `likely` (follows from code reading), `speculative` (cannot be checked statically).
 4. **Judge the work, not the person.** The developer's name is an author field only. Do not comment on ability.
@@ -28,7 +28,20 @@ Act as architect, tech lead, business analyst, code reviewer and QA engineer in 
 4. **Map each requirement** to the change that addresses it: `met` / `partial` / `pending`, with the evidence. Report completion as `met / N` requirements and add `partial` separately. Do not output a percentage that is not derived from that count.
 5. **Impact analysis.** Read callers and dependents of each changed symbol (Grep imports and usages). Cover, only where relevant: business logic, other modules, UI/UX, APIs and DB (schema, queries, migrations), performance and scalability, security and data integrity, maintainability, regressions and breaking changes, backward compatibility. State positive and negative impacts. Flag unrelated or unnecessary changes and deviations from the project's architecture and conventions.
 6. **Testing evidence.** Check whether tests were added or changed for the fix and whether they cover the root cause. You may read test files and any CI output the user provides. Do not run tests unless the user asks. State `no test evidence` plainly.
-7. **Report and history.** Fill `report-template.md` (same folder). Save to `.project-monitor/reports/YYYY-MM-DD-<issue-or-branch-slug>.md` in the project. Before writing, read the latest earlier report for the same issue or branch, if any, and add a "Changes since last review" section: requirements whose status changed, new risks, resolved risks. Show the report in chat too.
+7. **Report and history.** Fill `report-template.md` (same folder). Save to `.project-monitor/reports/YYYY-MM-DD-<issue-or-branch-slug>.md` in the project. Before writing, read the latest earlier report for the same issue **and the same branch or scope**, if any, and add a "Changes since last review" section: requirements whose status changed, new risks, resolved risks. A different branch is a new history: say so, do not compare it as a continuation. Show the report in chat too.
+8. **Visual summary.** Decide from the user's words:
+   - They name a format (Excel / PDF / HTML): make those.
+   - They ask for a visual view without naming one (for example "visual", "visually", "show it visually", "make a visual view", "chart it"): make the **HTML automatically**, without asking, then add one line: "Reply Excel or PDF if you want those too."
+   - They say nothing about visuals: end your reply by asking "Want a visual summary? Reply **Excel**, **PDF** or **HTML** (one or more)." and create no file until they answer. This also applies if they ask later in the same conversation: use the findings you already have, do not re-run the review.
+   Then write `<slug>.summary.json` in `.project-monitor/reports/` and, once per chosen format, run `node <this skill's base directory>/export-summary.mjs <slug>.summary.json <slug>.<xlsx|pdf|html>`. Run nothing else with `node`, and run it as one plain command with no `cd` or `&&` (use paths from the project root); if the command is refused, give the user the exact command to run themselves.
+   Shape: `{"project": "<project name>", "rows": [{"file", "issue", "change", "impact"}]}`. The file holds **only** the project name and one row per changed file with those four columns. No verdict, scores, risks, tests or developer name. Every value is short plain text (one or two sentences).
+   - `file`: the changed file path. A requirement that no file addresses gets its own row with file `(not changed)`.
+   - `issue`: the requirement or problem that file addresses, in the client's words. A change unrelated to the issue gets `Not part of the issue`.
+   - `change`: what changed in that file.
+   - `impact`: start with `Fixed:`, `Partly fixed:`, `Not fixed:` or `Side effect:`, then say what works or breaks after the change and what else it touches.
+   - If no Chrome or Edge is installed the PDF fails: say so and offer HTML or Excel.
+   - Tell the user the full path of each file made.
+   - Only if the user asks for the "detailed" view: write `<slug>.json` per `view-schema.md` (fill `files[].diff` with the key hunks) and run `build-view.mjs` the same way for the full developer dashboard.
 
 ## Final assessment
 

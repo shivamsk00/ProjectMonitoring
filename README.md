@@ -21,7 +21,15 @@ In the project you want to review:
 /project-impact-review
 ```
 
-Give it the client issue (pasted text, a file, or an issue link) and the scope (PR number, branch, or commit range). The report is saved to `.project-monitor/reports/YYYY-MM-DD-<slug>.md` in that project. A later run on the same issue adds a "Changes since last review" section.
+Give it the client issue (pasted text, a file, an issue link, or a Jira ticket copied as text) and the scope (PR number, branch, or commit range). The written report is saved to `.project-monitor/reports/YYYY-MM-DD-<slug>.md` in that project. A later run on the same issue and branch adds a "Changes since last review" section.
+
+If you say you want it visual ("make it visual", "show visually"), it builds the **HTML automatically**. If you name Excel or PDF, it builds that. If you say nothing, it ends by asking: **"Want a visual summary? Excel, PDF or HTML."** Other AI agents can use it too: see [AGENTS.md](AGENTS.md). The file it makes holds only the project name and, for each changed file, four columns: **File | Issue | What changed | Impact / problem solved**. The impact text starts with Fixed, Partly fixed, Not fixed or Side effect.
+
+- **HTML**: one plain page, opens by double-click.
+- **PDF**: printed from that page by an installed Chrome or Edge (set `CHROME_PATH` if yours is elsewhere).
+- **Excel**: a real `.xlsx`, written without any library.
+
+These are made by `export-summary.mjs`, so Node.js is needed. Claude Code asks permission the first time it runs `node`. Ask for the "detailed" view to get the full developer dashboard (verdict, impact map, diffs, risks, tests, fix-next list) built by `build-view.mjs`.
 
 ## Rules it follows
 
