@@ -67,7 +67,7 @@ Example:
 
 If you say nothing about visuals, the agent ends its reply by asking **"Want a visual summary? Excel, PDF or HTML."** Reply with just the format, for example `PDF`. It reuses the review it just did and does not repeat it.
 
-**What is in the file:** only the project name and, for each changed file, four columns: **File | Issue | What changed | Impact / problem solved**. The impact text starts with Fixed, Partly fixed, Not fixed or Side effect, so you can see which problems were solved. A requirement that no file addresses gets its own row marked `(not changed)`. The files are saved next to the report in `.project-monitor/reports/`, and the agent tells you the full path.
+**What is in the file:** only the project name and, for each changed file, four columns: **File | Issue | What changed | Impact / problem solved**. The impact text starts with Fixed, Partly fixed, Not fixed or Side effect, so you can see which problems were solved. A requirement that no file addresses gets its own row marked `(not changed)`. **Where the file goes:** into the **folder you are working in** (the current directory, normally your project root), named `impact-summary-<date>-<issue>.xlsx` (or `.pdf` / `.html`). The agent tells you the full path. It never overwrites an existing file; it adds `-r2`, `-r3`. The files show up as untracked in git, so don't commit them unless you mean to. The written report and the data behind the summary stay in `.project-monitor/reports/`.
 
 **Needs:**
 - Node.js. Claude Code asks permission the first time it runs `node`; say yes.
@@ -109,7 +109,7 @@ To update, run the install command again (add `--force` to the `npx degit` comma
 
 ## Rules it follows
 
-- Read-only on the project. Its only writes are the report and summary files in `.project-monitor/reports/`.
+- Read-only on the project. Its only writes are the report and data files in `.project-monitor/reports/` and the summary file you ask for in the current directory.
 - Every finding cites evidence (commit, file:line, issue text). No evidence means `not evidenced`.
 - Every impact finding is labelled confirmed / likely / speculative.
 - Completion is `met X / N requirements`, not a made-up percentage.
