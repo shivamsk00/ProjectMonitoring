@@ -4,14 +4,31 @@ A [Claude Code](https://claude.com/claude-code) skill that checks whether a deve
 
 ## Install
 
-Per project:
+You don't need to clone this repo. Run **one command** inside the project you want to review. It downloads only the skill folder.
+
+**Any system with Node.js (easiest):**
 
 ```bash
-git clone https://github.com/shivamsk00/ProjectMonitoring.git
-cp -r ProjectMonitoring/.claude/skills/project-impact-review <your-project>/.claude/skills/
+npx degit shivamsk00/ProjectMonitoring/.claude/skills/project-impact-review .claude/skills/project-impact-review
 ```
 
-For all your projects, copy the folder to `~/.claude/skills/` instead. Restart Claude Code (or start a new session) so it picks the skill up.
+**Mac / Linux / Git Bash (no Node needed for the download):**
+
+```bash
+mkdir -p .claude/skills && curl -sL https://github.com/shivamsk00/ProjectMonitoring/archive/refs/heads/main.tar.gz | tar -xz -C .claude/skills --strip-components=3 ProjectMonitoring-main/.claude/skills/project-impact-review
+```
+
+**Windows PowerShell:**
+
+```powershell
+mkdir .claude\skills -Force; curl.exe -sL -o skill.tgz https://github.com/shivamsk00/ProjectMonitoring/archive/refs/heads/main.tar.gz; tar -xzf skill.tgz -C .claude/skills --strip-components=3 ProjectMonitoring-main/.claude/skills/project-impact-review; del skill.tgz
+```
+
+**For all your projects**, install into your home folder instead: use `~/.claude/skills/project-impact-review` as the target in the `npx degit` command (on PowerShell, `$HOME\.claude\skills\project-impact-review`).
+
+Then **start a new Claude Code session** in the project so it picks the skill up. Check with: `/project-impact-review`.
+
+Prefer to look first? Browse the folder on GitHub: [.claude/skills/project-impact-review](.claude/skills/project-impact-review).
 
 ## Before you start
 
@@ -88,7 +105,7 @@ Want more? Say "give me the **detailed** view" for the full developer dashboard 
 | `gh` errors on a PR | Run `gh auth login`, and check you can see the repo. |
 | Report says "Requirements inferred" | You gave no client issue. Re-run with the ticket text. |
 
-To update, copy the skill folder again over the old one. To remove it, delete the folder; old reports stay in `.project-monitor/reports/` until you delete them.
+To update, run the install command again (add `--force` to the `npx degit` command so it overwrites the old copy). To remove it, delete the folder; old reports stay in `.project-monitor/reports/` until you delete them.
 
 ## Rules it follows
 
