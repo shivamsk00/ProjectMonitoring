@@ -67,7 +67,15 @@ Example:
 
 If you say nothing about visuals, the agent ends its reply by asking **"Want a visual summary? Excel, PDF or HTML."** Reply with just the format, for example `PDF`. It reuses the review it just did and does not repeat it.
 
-**What is in the file:** only the project name and, for each changed file, four columns: **File | Issue | What changed | Impact / problem solved**. The impact text starts with Fixed, Partly fixed, Not fixed or Side effect, so you can see which problems were solved. A requirement that no file addresses gets its own row marked `(not changed)`. **Where the file goes:** into the **folder you are working in** (the current directory, normally your project root), named `impact-summary-<date>-<issue>.xlsx` (or `.pdf` / `.html`). The agent tells you the full path. It never overwrites an existing file; it adds `-r2`, `-r3`. The files show up as untracked in git, so don't commit them unless you mean to. The written report and the data behind the summary stay in `.project-monitor/reports/`.
+**What is in the file:** a plain-language contribution summary that a manager can read in a minute, top to bottom:
+1. **Verdict** in plain words (*Ready*, *Needs more work*, *Not ready*) with a two-sentence "In short".
+2. **Scorecard:** how many things the client asked for, how many are fixed, partly fixed or not fixed, how many new problems or risks appeared, how many improvements, and whether tests exist.
+3. **What the client asked, and what happened:** one row per client request with its status and the result for the project.
+4. **Better after this change** and **Worse, or at risk**, side by side.
+5. **Next steps**, most important first.
+6. **Files changed** (the detail), with the developer's name.
+
+Contribution is shown by **outcomes**, not by lines of code, commits or hours. Those numbers are easy to inflate and say little about value, so the summary leaves them out. In Excel the summary is one sheet plus a "Files changed" sheet. **Where the file goes:** into the **folder you are working in** (the current directory, normally your project root), named `impact-summary-<date>-<issue>.xlsx` (or `.pdf` / `.html`). The agent tells you the full path. It never overwrites an existing file; it adds `-r2`, `-r3`. The files show up as untracked in git, so don't commit them unless you mean to. The written report and the data behind the summary stay in `.project-monitor/reports/`.
 
 **Needs:**
 - Node.js. Claude Code asks permission the first time it runs `node`; say yes.

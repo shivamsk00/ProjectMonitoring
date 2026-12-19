@@ -13,7 +13,7 @@ Act as architect, tech lead, business analyst, code reviewer and QA engineer in 
 1. **Read-only on the project.** Never edit, create or delete source, config or tests. The only files you may write are the report and data files (`.md`, `.json`) in `.project-monitor/reports/`, and the requested summary files (`.xlsx`, `.pdf`, `.html`) in the **current directory** (see steps 7-8). Never overwrite an existing file: add `-r2`, `-r3` to the new file's name. If a fix seems needed, put it under "Recommended improvements" and wait for approval.
 2. **Evidence only.** Every claim cites a commit, file:line, diff hunk, issue text or test output. If there is no evidence, write `not evidenced`. Never guess a developer's intent: take "why" only from commit messages, PR text or the issue.
 3. **Label confidence** on every finding: `confirmed` (seen in the diff or a test run), `likely` (follows from code reading), `speculative` (cannot be checked statically).
-4. **Judge the work, not the person.** The developer's name is an author field only. Do not comment on ability.
+4. **Judge the work, not the person.** The developer's name appears as the author of the work (in the summary header and file rows) so contribution is visible. Describe outcomes only. Do not comment on ability, speed or effort, and never use lines or commits as a score.
 
 ## Inputs
 
@@ -34,11 +34,24 @@ Act as architect, tech lead, business analyst, code reviewer and QA engineer in 
    - They ask for a visual view without naming one (for example "visual", "visually", "show it visually", "make a visual view", "chart it"): make the **HTML automatically**, without asking, then add one line: "Reply Excel or PDF if you want those too."
    - They say nothing about visuals: end your reply by asking "Want a visual summary? Reply **Excel**, **PDF** or **HTML** (one or more)." and create no file until they answer. This also applies if they ask later in the same conversation: use the findings you already have, do not re-run the review.
    Then write the data to `.project-monitor/reports/<slug>.summary.json` and, once per chosen format, run `node <this skill's base directory>/export-summary.mjs .project-monitor/reports/<slug>.summary.json impact-summary-<slug>.<xlsx|pdf|html>`. The output file goes in the **current directory** (the project folder where the user is working), never inside `.project-monitor/`. Run nothing else with `node`, and run it as one plain command with no `cd` or `&&` (use paths from the project root); if the command is refused, give the user the exact command to run themselves.
-   Shape: `{"project": "<project name>", "rows": [{"file", "issue", "change", "impact"}]}`. The file holds **only** the project name and one row per changed file with those four columns. No verdict, scores, risks, tests or developer name. Every value is short plain text (one or two sentences).
-   - `file`: the changed file path. A requirement that no file addresses gets its own row with file `(not changed)`.
-   - `issue`: the requirement or problem that file addresses, in the client's words. A change unrelated to the issue gets `Not part of the issue`.
-   - `change`: what changed in that file.
-   - `impact`: start with `Fixed:`, `Partly fixed:`, `Not fixed:` or `Side effect:`, then say what works or breaks after the change and what else it touches.
+   **Who reads it:** a manager or company lead who is not a developer, and the developer who must show their contribution. Write so a non-technical reader understands in one minute.
+   Shape (all text is plain language, one or two short sentences per value; no code names except in `files`):
+   ```
+   {"project": "app name", "issue": "ISSUE-101: <title> (client: <name>)", "developers": ["git author"],
+    "scope": "Branch fix/x, 3 changes", "date": "YYYY-MM-DD",
+    "verdict": "<the verdict from the Final assessment>",
+    "headline": "2 sentences max: what was asked, what was delivered, and whether it can be released",
+    "asked":    [{"ask": "client request in their words", "status": "fixed | partly | not",
+                  "done": "what the developer did", "result": "what that means for the project"}],
+    "improved": ["what is better after the change"], "worse": ["what is worse or at risk after the change"],
+    "next":     ["what to do next, most important first"],
+    "tests":    "one sentence: tests added, missing or failing",
+    "files":    [{"file": "path", "developer": "optional, when several authors", "change": "...", "impact": "..."}]}
+   ```
+   - `asked`: one item per client requirement (R1..Rn). A requirement nobody addressed is still listed, with status `not`. The counts and the progress bar are computed from this list.
+   - `improved` / `worse`: real outcomes for users, money, data, speed or maintenance. Include unrelated changes and new risks in `worse`. Include good side effects in `improved`. Never pad either list.
+   - **No productivity numbers.** Do not use lines of code, commit counts, files touched or hours as a measure of contribution. Contribution is shown by outcomes: what was fixed, what improved, what got worse, whether tests exist.
+   - `files`: the changed files with `change` and `impact` (start the impact with `Fixed:`, `Partly fixed:`, `Not fixed:` or `Side effect:`). This is the last, detailed part of the page.
    - If no Chrome or Edge is installed the PDF fails: say so and offer HTML or Excel.
    - Tell the user the full path of each file made, and remind them these files will show up as untracked in git.
    - Only if the user asks for the "detailed" view: write `<slug>.json` per `view-schema.md` (fill `files[].diff` with the key hunks) and run `build-view.mjs` the same way for the full developer dashboard.

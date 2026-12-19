@@ -13,6 +13,6 @@ When the user asks you to review a developer's work against a client issue, tick
    ```
 
    Use `.xlsx` or `.pdf` as the output name when they ask for Excel or PDF. If they ask for nothing visual, offer it in one line and do not make files until they answer.
-4. The visual file holds only the project name and, per changed file: File, Issue, What changed, Impact / problem solved. Nothing else.
+4. The visual file is a plain-language contribution summary for a manager: verdict, a 2-sentence headline, what the client asked vs what was done, better vs worse after the change, next steps, then file details. Use the exact JSON shape in SKILL.md step 8. Never use lines of code or commit counts as a measure of contribution.
 
 Requires Node.js. PDF output needs Chrome or Edge installed.
