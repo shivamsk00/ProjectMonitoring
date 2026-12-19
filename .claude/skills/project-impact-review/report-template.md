@@ -8,7 +8,7 @@
 | Review date | |
 
 ## 1. Client-reported issue / requirement
-<verbatim or tight summary, with source>
+<verbatim or tight summary, with source. If no client issue exists, begin with: "Requirements inferred (no client issue provided)">
 
 ## 2. Root cause analysis
 <cause, with file:line evidence>

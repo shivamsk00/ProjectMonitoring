@@ -2,8 +2,6 @@
 
 A [Claude Code](https://claude.com/claude-code) skill that checks whether a developer's work really solves a client-reported issue, and what it does to the rest of the project. It reads git history and diffs, finds the root cause, scores each requirement as met / partial / pending, assesses impact and regression risk, and writes a structured report. It never modifies source code.
 
-Original spec: [prompt.md](prompt.md).
-
 ## Install
 
 Per project:

@@ -17,7 +17,7 @@ Act as architect, tech lead, business analyst, code reviewer and QA engineer in 
 
 ## Inputs
 
-- **Client issue/requirement**: pasted text, a file path, or an issue link (`gh issue view`). If missing, ask for it. Do not invent one.
+- **Client issue/requirement**: pasted text, a file path, or an issue link (`gh issue view`). If missing, ask for it once. Do not invent one. If none exists (e.g. empty PR body, no linked issue), use the PR and commit text as stand-in requirements, start section 1 of the report with `Requirements inferred (no client issue provided)`, and never present them as the client's words.
 - **Scope of work**: a PR number, branch, commit range, or author plus date range. If missing, ask. Default repo is the current directory.
 
 ## Workflow
