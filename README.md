@@ -11,7 +11,14 @@ git clone https://github.com/shivamsk00/ProjectMonitoring.git
 cp -r ProjectMonitoring/.claude/skills/project-impact-review <your-project>/.claude/skills/
 ```
 
-For all your projects, copy the folder to `~/.claude/skills/` instead.
+For all your projects, copy the folder to `~/.claude/skills/` instead. Restart Claude Code (or start a new session) so it picks the skill up.
+
+## Before you start
+
+- The project you review must be a **git repository**, with the branch or PR you want to review available locally.
+- Install **Node.js** (needed only for the Excel / PDF / HTML summary).
+- Install and log in to the **GitHub CLI** (`gh auth login`) if you want to review a PR or read a GitHub issue by number. Not needed for plain branches and commit ranges.
+- **Add `.project-monitor/` to the reviewed project's `.gitignore`.** Reports contain code excerpts, file names and findings about unfinished work. Keep them out of commits and pushes unless you mean to share them.
 
 ## Use
 
@@ -53,6 +60,35 @@ If you say nothing about visuals, the agent ends its reply by asking **"Want a v
 Want more? Say "give me the **detailed** view" for the full developer dashboard (verdict, impact map, diffs, risks, tests, fix-next list).
 
 **Other AI agents** (Codex, Cursor, Gemini CLI) don't have the `/project-impact-review` command. Say it in plain words instead, for example: "Review PR #2 against this client issue: <paste it>. Follow AGENTS.md. Then make a PDF summary." See [AGENTS.md](AGENTS.md).
+
+## For best results
+
+- **Always give the client's issue.** Paste the ticket text, point to a file, or give a GitHub issue number. Without it the skill can only judge the developer's own commit messages, and the report is marked "Requirements inferred (no client issue provided)".
+- **Jira:** there is no direct Jira link. Copy the ticket (title, description, acceptance criteria, comments with decisions) into the chat or a text file.
+- **Give a clear scope:** a PR number, a branch (compared with `main`), or a commit range. One issue per review. A PR that mixes several issues should be reviewed once per issue.
+- **Re-review after fixes:** run it again on the same issue and branch. The new report adds "Changes since last review", so you can see what got fixed.
+
+## How to read the report
+
+- **Verdict:** *Satisfies requirements*, *Partially satisfies*, *Does not satisfy*, or *Cannot assess (missing evidence)*.
+- **Completion** is `met X of N` requirements, plus how many are partial or pending. It is not a percentage.
+- **Confidence on every finding:** *confirmed* (seen in the diff), *likely* (follows from reading the code), *speculative* (can't be checked without running it).
+- **`not evidenced`** means no commit, issue or code backs the claim. The skill does not guess why a developer made a change.
+- **It is a code review, not a test run.** It does not run tests or the app unless you ask. Treat "Fixed" as "the code looks right and the evidence supports it". Run the tests and try the fix yourself before you tell a client it is done.
+- **It judges the work, not the person.** The developer's name appears only as the git author. Don't use a report to rate people.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `/project-impact-review` not found | The folder must be at `.claude/skills/project-impact-review/` (or `~/.claude/skills/`). Start a new Claude Code session. |
+| No Excel / PDF / HTML file was made | Claude Code may have been refused permission to run `node`. Approve it, or run the command it prints. Check that Node.js is installed. |
+| PDF fails | Chrome or Edge is not found. Install one, set `CHROME_PATH`, or ask for HTML or Excel instead. |
+| Excel shows an error on open | Tell us in an issue. Use HTML or PDF meanwhile. (The file is checked with a Python library, not tested in every Excel version.) |
+| `gh` errors on a PR | Run `gh auth login`, and check you can see the repo. |
+| Report says "Requirements inferred" | You gave no client issue. Re-run with the ticket text. |
+
+To update, copy the skill folder again over the old one. To remove it, delete the folder; old reports stay in `.project-monitor/reports/` until you delete them.
 
 ## Rules it follows
 
